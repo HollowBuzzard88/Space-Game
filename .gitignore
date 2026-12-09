@@ -69,9 +69,11 @@ Testing/
 .cache/
 
 # junk
-#.vscode
+.vscode
 .vs
 c_cpp_properties.json
+
+rename.py
 
 /bin/
 bin-int
@@ -82,6 +84,6 @@ bin-int
 *.sln
 *.slnx
 *.code-workspace
-#GenerateProjects.bat
+GenerateProjects.bat
 
 !vendor/bin/premake/premake5.exe
