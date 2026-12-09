@@ -1,4 +1,4 @@
-require("vendor/premake-vscode/vscode")
+require("C:/dev/premake-vscode/vscode")
 
 workspace "Template"
     architecture "x64"
