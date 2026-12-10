@@ -58,12 +58,12 @@ namespace Space
     };
 }
 
-#define CL_CORE_TRACE(...)  ::Space::Log::Trace(Space::MessageSource::SERVER, __VA_ARGS__)
-#define CL_CORE_INFO(...)   ::Space::Log::Info(Space::MessageSource::SERVER, __VA_ARGS__)
-#define CL_CORE_WARN(...)   ::Space::Log::Warn(Space::MessageSource::SERVER, __VA_ARGS__)
-#define CL_CORE_ERROR(...)  ::Space::Log::Error(Space::MessageSource::SERVER, __VA_ARGS__)
+#define SP_CORE_TRACE(...)  ::Space::Log::Trace(Space::MessageSource::SERVER, __VA_ARGS__)
+#define SP_CORE_INFO(...)   ::Space::Log::Info(Space::MessageSource::SERVER, __VA_ARGS__)
+#define SP_CORE_WARN(...)   ::Space::Log::Warn(Space::MessageSource::SERVER, __VA_ARGS__)
+#define SP_CORE_ERROR(...)  ::Space::Log::Error(Space::MessageSource::SERVER, __VA_ARGS__)
 
-#define CL_TRACE(...)       ::Space::Log::Trace(Space::MessageSource::CLIENT, __VA_ARGS__)
-#define CL_INFO(...)        ::Space::Log::Info(Space::MessageSource::CLIENT, __VA_ARGS__)
-#define CL_WARN(...)        ::Space::Log::Warn(Space::MessageSource::CLIENT, __VA_ARGS__)
-#define CL_ERROR(...)       ::Space::Log::Error(Space::MessageSource::CLIENT, __VA_ARGS__)
+#define SP_TRACE(...)       ::Space::Log::Trace(Space::MessageSource::CLIENT, __VA_ARGS__)
+#define SP_INFO(...)        ::Space::Log::Info(Space::MessageSource::CLIENT, __VA_ARGS__)
+#define SP_WARN(...)        ::Space::Log::Warn(Space::MessageSource::CLIENT, __VA_ARGS__)
+#define SP_ERROR(...)       ::Space::Log::Error(Space::MessageSource::CLIENT, __VA_ARGS__)

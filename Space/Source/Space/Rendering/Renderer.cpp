@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "SP_pch.h"
 #include "Space/Rendering/Renderer.h"
 
 #include "Space/Core/Application.h"
@@ -17,14 +17,14 @@ namespace Space
         m_TextRenderer = std::make_shared<TextRenderer>();
 
         if (!m_TextRenderer->Init(AssetManager::GetAbsolutePath("Fonts/consola.ttf"), 18.0f))
-            m_TextRenderer->Init("C:/Windows/Fonts/Consolas.ttf", 18.0f);
+            m_TextRenderer->Init("C:/Windows/Fonts/CONSOLA.ttf", 18.0f);
     }
 
     void Renderer::BeginScene(const glm::mat4& viewProjectionMatrix)
     {
         if (begunScene)
         {
-            CL_CORE_WARN("Can't begin a scene before the last one is finished.");
+            SP_CORE_WARN("Can't begin a scene before the last one is finished.");
             return;
         }
 
@@ -41,7 +41,7 @@ namespace Space
     {
         if (!begunScene)
         {
-            CL_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
+            SP_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
             return;
         }
 
@@ -59,13 +59,13 @@ namespace Space
     {
         if (!m_TextRenderer->IsReady())
         {
-            CL_CORE_ERROR("Textrenderer failed to initiaize.");
+            SP_CORE_ERROR("Textrenderer failed to initiaize.");
             return;
         }
 
         if (!begunScene)
         {
-            CL_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
+            SP_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
             return;
         }
 
@@ -82,7 +82,7 @@ namespace Space
     {
         if (!begunScene)
         {
-            CL_CORE_ERROR("Unable to 'EndScene()' before 'BeginScene()' has been called.");
+            SP_CORE_ERROR("Unable to 'EndScene()' before 'BeginScene()' has been called.");
             return;
         }
 
@@ -148,7 +148,7 @@ namespace Space
                     m_GraphicsAPI->DisableMask();
                 }
                 else
-                    CL_CORE_ERROR("Invalid command send to render.");
+                    SP_CORE_ERROR("Invalid command send to render.");
             }
         }
 

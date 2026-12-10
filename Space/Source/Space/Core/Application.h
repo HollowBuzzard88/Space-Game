@@ -3,6 +3,8 @@
 #include "Space/Core/Window.h"
 #include "Space/Core/LayerStack.h"
 
+#include "Space/Layers/GUI/GUILayer.h"
+
 #include "Space/Events/Event.h"
 #include "Space/Events/ApplicationEvent.h"
 
@@ -35,6 +37,7 @@ namespace Space
         bool m_Running = true;
 
         LayerStack m_LayerStack;
+        GUILayer* m_GUILayer;
     private:
         static Application* s_Instance;
     };

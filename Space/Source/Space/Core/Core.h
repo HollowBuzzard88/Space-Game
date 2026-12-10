@@ -1,16 +1,15 @@
 #pragma once
 
 // =======================Debug Break=======================
-#ifdef DEBUG
-	#if defined(PLATFORM_WINDOWS)
+#ifdef SP_DEBUG
+	#if defined(SP_PLATFORM_WINDOWS)
 		#define DEBUGBREAK() __debugbreak()
-	#elif defined(PLATFORM_LINUX)
+	#elif defined(SP_PLATFORM_LINUX)
 		#include <signal.h>
 		#define DEBUGBREAK() raise(SIGTRAP)
 	#else
 		#error "Platform doesn't support debugbreak yet!"
 	#endif
-	#define ENABLE_ASSERTS
 #else
 	#define DEBUGBREAK()
 #endif
@@ -25,4 +24,4 @@
 #define GB(x) ((unsigned long long)1024 * MB(x))
 
 // =========================Macros==========================
-#define BIND_EVENT_FN(fn) std::bind(&fn, this, std::placeholders::_1)
+#define SP_BIND_EVENT_FN(fn) std::bind(&fn, this, std::placeholders::_1)

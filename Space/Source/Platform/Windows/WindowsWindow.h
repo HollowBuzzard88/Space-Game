@@ -38,7 +38,7 @@ namespace Space
 
             if (!EnumDisplaySettingsA(NULL, ENUM_CURRENT_SETTINGS, &lpDevMode))
             {
-                CL_CORE_WARN("Unable to retrieve prefered refresh rate for monitor. Using 60 Hz as a default...");
+                SP_CORE_WARN("Unable to retrieve prefered refresh rate for monitor. Using 60 Hz as a default...");
                 return 60;
             }
 

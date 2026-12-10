@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "SP_pch.h"
 #include "Space/Rendering/UI/TextRenderer.h"
 
 #include <glad/glad.h>
@@ -33,7 +33,7 @@ namespace Space
         std::ifstream file(fontPath, std::ios::binary | std::ios::ate);
         if (!file)
         {
-            CL_CORE_ERROR("TextRenderer: Could not open font-file '{0}'", fontPath);
+            SP_CORE_ERROR("TextRenderer: Could not open font-file '{0}'", fontPath);
             return false;
         }
 
@@ -43,7 +43,7 @@ namespace Space
         std::vector<unsigned char> fontData((size_t)size);
         if (!file.read((char*)fontData.data(), size))
         {
-            CL_CORE_ERROR("TextRenderer: Could not read font-file '{0}'", fontPath);
+            SP_CORE_ERROR("TextRenderer: Could not read font-file '{0}'", fontPath);
             return false;
         }
 
@@ -52,7 +52,7 @@ namespace Space
         stbtt_fontinfo info;
         if (!stbtt_InitFont(&info, fontData.data(), fontOffset))
         {
-            CL_CORE_ERROR("TextRenderer: '{0}' is not a valid font", fontPath);
+            SP_CORE_ERROR("TextRenderer: '{0}' is not a valid font", fontPath);
             return false;
         }
 
@@ -73,7 +73,7 @@ namespace Space
                                             FIRST_CHAR, CHAR_COUNT, baked);
         if (result <= 0)
         {
-            CL_CORE_ERROR("TextRenderer: Glyphs do not fit into the {0}x{0} atlas (reduce the font size)", ATLAS_SIZE);
+            SP_CORE_ERROR("TextRenderer: Glyphs do not fit into the {0}x{0} atlas (reduce the font size)", ATLAS_SIZE);
             return false;
         }
 

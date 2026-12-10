@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "SP_pch.h"
 #include "Platform/OpenGL/OpenGLTexture.h"
 
 #include <stb_image.h>
@@ -26,7 +26,7 @@ namespace Space
                 case ImageFormat::RGBA32F: return GL_RGBA;
             }
 
-            CL_CORE_ASSERT(false, "Incompatible ImageFormat");
+            SP_CORE_ASSERT(false, "Incompatible ImageFormat");
             return 0;
         }
 
@@ -40,7 +40,7 @@ namespace Space
                 case ImageFormat::RGBA32F: return GL_RGBA32F;
 			}
 
-            CL_CORE_ASSERT(false, "Incompatible ImageFormat");
+            SP_CORE_ASSERT(false, "Incompatible ImageFormat");
             return 0;
         }
     }
@@ -92,7 +92,7 @@ namespace Space
             m_InternalFormat = internalFormat;
             m_DataFormat = dataFormat;
 
-			CL_CORE_ASSERT(internalFormat & dataFormat, "Format not supported!");
+			SP_CORE_ASSERT(internalFormat & dataFormat, "Format not supported!");
 
             glCreateTextures(GL_TEXTURE_2D, 1, &m_RendererID);
             glTextureStorage2D(m_RendererID, 1, internalFormat, width, height);
@@ -114,7 +114,7 @@ namespace Space
     {
 		uint32_t bpp = m_DataFormat == GL_RGBA ? 4 : 3;
 
-		CL_CORE_ASSERT(size == m_Width * m_Height * bpp, "Data must be entire texture!");
+		SP_CORE_ASSERT(size == m_Width * m_Height * bpp, "Data must be entire texture!");
 		glTextureSubImage2D(m_RendererID, 0, 0, 0, m_Width, m_Height, m_DataFormat, GL_UNSIGNED_BYTE, data);
     }
 

@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "SP_pch.h"
 #include "Space/Core/Application.h"
 #include "Space/Core/Time.h"
 
@@ -17,9 +17,14 @@ namespace Space
 
         WindowProps props("Window", 1280, 720);
         m_Window = std::unique_ptr<Window>(Window::Create(props));
-        m_Window->SetEventCallback(BIND_EVENT_FN(Application::OnEvent));
+        m_Window->SetEventCallback(SP_BIND_EVENT_FN(Application::OnEvent));
 
         m_Renderer = std::make_shared<Renderer>();
+
+
+        m_GUILayer = new GUILayer();
+
+        m_LayerStack.PushOverlay(m_GUILayer);
     }
 
     Application::~Application()
@@ -29,8 +34,8 @@ namespace Space
     void Application::OnEvent(Event &e)
     {
         EventDispatcher dispatcher(e);
-        dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(Application::OnWindowClose));
-        dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(Application::OnWindowResize));
+        dispatcher.Dispatch<WindowCloseEvent>(SP_BIND_EVENT_FN(Application::OnWindowClose));
+        dispatcher.Dispatch<WindowResizeEvent>(SP_BIND_EVENT_FN(Application::OnWindowResize));
     }
 
     void Application::Run()

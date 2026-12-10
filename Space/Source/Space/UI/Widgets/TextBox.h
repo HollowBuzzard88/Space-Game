@@ -25,7 +25,7 @@ namespace Space
         {
             if (m_Text.empty()) return;
 
-            CL_TRACE("Chat: {0}", m_Text);
+            SP_TRACE("Chat: {0}", m_Text);
             
             m_Text.clear();
         }

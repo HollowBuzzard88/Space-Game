@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "SP_pch.h"
 #include "Platform/Windows/WindowsWindow.h"
 
 #include <glad/glad.h>
@@ -215,7 +215,7 @@ namespace Space
                     mouse[buttonIndex] = true;
                 }
                 else
-                    CL_CORE_ERROR("Unhandled Mouse button!");
+                    SP_CORE_ERROR("Unhandled Mouse button!");
                 
 
                 return true;
@@ -241,7 +241,7 @@ namespace Space
                     mouse[buttonIndex] = false;
                 }
                 else
-                    CL_CORE_ERROR("Unhandled Mouse button!");
+                    SP_CORE_ERROR("Unhandled Mouse button!");
                 
 
                 return true;
@@ -324,7 +324,7 @@ namespace Space
 
         if (!RegisterClassA(&wc))
         {
-            CL_CORE_ERROR("Failed while trying to: 'RegisterClassA()'");
+            SP_CORE_ERROR("Failed while trying to: 'RegisterClassA()'");
             return;
         }
 
@@ -348,7 +348,7 @@ namespace Space
 
             if (m_Window == NULL)
             {
-                CL_CORE_ERROR("Failed to create window");
+                SP_CORE_ERROR("Failed to create window");
                 return;
             }
 
@@ -356,7 +356,7 @@ namespace Space
 
             if (!fakeDC)
             {
-                CL_CORE_ERROR("Failed to get device context");
+                SP_CORE_ERROR("Failed to get device context");
                 return;
             }
 
@@ -371,13 +371,13 @@ namespace Space
             int pixelFormat = ChoosePixelFormat(fakeDC, &pfd);
             if (!pixelFormat)
             {
-                CL_CORE_ERROR("Failed to choose pixel format");
+                SP_CORE_ERROR("Failed to choose pixel format");
                 return;
             }
 
             if (!SetPixelFormat(fakeDC, pixelFormat, &pfd))
             {
-                CL_CORE_ERROR("Failed to set pixel format");
+                SP_CORE_ERROR("Failed to set pixel format");
                 return;
             }
 
@@ -385,13 +385,13 @@ namespace Space
             HGLRC fakeRC = wglCreateContext(fakeDC);
             if (!fakeRC)
             {
-                CL_CORE_ERROR("Failed to create rendering context");
+                SP_CORE_ERROR("Failed to create rendering context");
                 return;
             }
 
             if (!wglMakeCurrent(fakeDC, fakeRC))
             {
-                CL_CORE_ERROR("Failed to set rendering context");
+                SP_CORE_ERROR("Failed to set rendering context");
                 return;
             }
 
@@ -403,13 +403,13 @@ namespace Space
             
             if (wglChoosePixelFormatARB == nullptr)
             {
-                CL_CORE_ERROR("Unable to load wgl function: '{0}'", "wglChoosePixelFormatARB");
+                SP_CORE_ERROR("Unable to load wgl function: '{0}'", "wglChoosePixelFormatARB");
                 return;
             }
 
             if (wglCreateContextAttribsARB == nullptr)
             {
-                CL_CORE_ERROR("Unable to load wgl function: '{0}'", "wglCreateContextAttribsARB");
+                SP_CORE_ERROR("Unable to load wgl function: '{0}'", "wglCreateContextAttribsARB");
                 return;
             }
 
@@ -442,7 +442,7 @@ namespace Space
 
             if (m_Window == NULL)
             {
-                CL_CORE_ERROR("Failed to create window");
+                SP_CORE_ERROR("Failed to create window");
                 return;
             }
 
@@ -450,7 +450,7 @@ namespace Space
 
             if (!m_DeviceContext)
             {
-                CL_CORE_ERROR("Failed to get device context");
+                SP_CORE_ERROR("Failed to get device context");
                 return;
             }
 
@@ -472,7 +472,7 @@ namespace Space
             int pixelFormat = 0;
             if (!wglChoosePixelFormatARB(m_DeviceContext, pixelAttribs, 0/*Float list*/, 1/*Max Formats*/, &pixelFormat, &numPixelFormats ))
             {
-                CL_CORE_ERROR("Failed to choose pixel format");
+                SP_CORE_ERROR("Failed to choose pixel format");
                 return;
             }
 
@@ -481,7 +481,7 @@ namespace Space
 
             if (!SetPixelFormat(m_DeviceContext, pixelFormat, &pfd))
             {
-                CL_CORE_ERROR("Failed to set pixel format");
+                SP_CORE_ERROR("Failed to set pixel format");
                 return;
             }
 
@@ -497,13 +497,13 @@ namespace Space
             HGLRC rc = wglCreateContextAttribsARB(m_DeviceContext, 0, contextAttribs);
             if (!rc)
             {
-                CL_CORE_ERROR("Failed to create rendering context");
+                SP_CORE_ERROR("Failed to create rendering context");
                 return;
             }
 
             if (!wglMakeCurrent(m_DeviceContext, rc))
             {
-                CL_CORE_ERROR("Failed to set rendering context");
+                SP_CORE_ERROR("Failed to set rendering context");
                 return;
             }
         }
@@ -560,7 +560,7 @@ namespace Space
             case Cursor::UpArrow:           return (LPWSTR)IDC_UPARROW;
         }
 
-        CL_CORE_ERROR("Unknown cursor type!");
+        SP_CORE_ERROR("Unknown cursor type!");
         return 0;
     }
 
@@ -577,7 +577,7 @@ namespace Space
 
         if (wglSwapIntervalExt == nullptr)
         {
-            CL_CORE_ERROR("Unable to load wgl function: '{0}'", "wglSwapIntervalEXT");
+            SP_CORE_ERROR("Unable to load wgl function: '{0}'", "wglSwapIntervalEXT");
             return;
         }
 

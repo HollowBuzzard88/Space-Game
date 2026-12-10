@@ -1,4 +1,4 @@
-#include "pch.h"
+#include "SP_pch.h"
 #include "Platform/OpenGL/OpenGLShader.h"
 
 #include <fstream>
@@ -29,7 +29,7 @@ namespace Space
         if (type == "compute") return GL_COMPUTE_SHADER;
         if (type == "geometry") return GL_GEOMETRY_SHADER;
 
-        CL_CORE_ERROR("Unknown ShaderType", type);
+        SP_CORE_ERROR("Unknown ShaderType", type);
         return 0;
     }
 
@@ -50,7 +50,7 @@ namespace Space
         }
         else
         {
-            CL_CORE_ERROR("Failed while trying to read file: '{0}'", filepath);
+            SP_CORE_ERROR("Failed while trying to read file: '{0}'", filepath);
         }
         return result;
     }
@@ -94,7 +94,7 @@ namespace Space
 
             glDeleteShader(shader);
 
-            CL_CORE_ERROR("{0}", infoLog.data());
+            SP_CORE_ERROR("{0}", infoLog.data());
             return false;
         }
 
@@ -115,7 +115,7 @@ namespace Space
 
             glDeleteProgram(program);
                 
-            CL_CORE_ERROR("{0}", infoLog.data());
+            SP_CORE_ERROR("{0}", infoLog.data());
             return false;
         }
 
@@ -241,7 +241,7 @@ namespace Space
             // Shader sources also have other shaders
             else
             {
-                CL_CORE_ERROR("Cannot link a compute shader together with other shaders");
+                SP_CORE_ERROR("Cannot link a compute shader together with other shaders");
             }
         }
         else
@@ -267,7 +267,7 @@ namespace Space
         GLint location = glGetUniformLocation(m_ShaderID, name.c_str());
         if (location == -1)
         {
-            CL_CORE_ERROR("Shader '{0}': uniform '{1}' not found (misspelled, or omptimized out)", m_Name, name);
+            SP_CORE_ERROR("Shader '{0}': uniform '{1}' not found (misspelled, or omptimized out)", m_Name, name);
         }
 
         m_UniformLocationCache[name] = location;

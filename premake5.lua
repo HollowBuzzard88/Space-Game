@@ -1,6 +1,6 @@
 require("C:/dev/premake-vscode/vscode")
 
-workspace "Template"
+workspace "Space"
     architecture "x64"
 
     configurations
@@ -9,29 +9,29 @@ workspace "Template"
         "Release",
         "Dist"
     }
-    
-    startproject "Template"
+
+    startproject "Space"
 
 outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 -- Include directories relative to root folder (solution directory)
 IncludeDir = {}
-IncludeDir["Glad"] = "Template/vendor/Glad/include"
-IncludeDir["glm"] = "Template/vendor/glm"
-IncludeDir["stb"] = "Template/vendor/stb"
+IncludeDir["Glad"] = "Space/vendor/Glad/include"
+IncludeDir["glm"] = "Space/vendor/glm"
+IncludeDir["stb"] = "Space/vendor/stb"
 
-include "Template/vendor/Glad"
+include "Space/vendor/Glad"
 
-project "Template"
-    location "Template"
+project "Space"
+    location "Space"
     kind "WindowedApp"
     language "C++"
 
     targetdir ("bin/" .. outputdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
-	pchheader "pch.h"
-	pchsource "%{prj.name}/Source/pch.cpp"
+	pchheader "SP_pch.h"
+	pchsource "%{prj.name}/Source/SP_pch.cpp"
 
     files
     {
@@ -59,7 +59,7 @@ project "Template"
     }
 
     filter "system:windows"
-        defines "PLATFORM_WINDOWS"
+        defines "SP_PLATFORM_WINDOWS"
         cppdialect "C++23"
         staticruntime "On"
         systemversion "latest"
@@ -69,10 +69,6 @@ project "Template"
         buildoptions
         {
             "/utf-8"
-        }
-
-        defines
-        {
         }
     filter "system:linux"
         defines "PLATFORM_LINUX"
@@ -86,8 +82,8 @@ project "Template"
 
         defines
         {
-            "ENABLE_ASSERTS",
-            "DEBUG"
+            "SP_ENABLE_ASSERTS",
+            "SP_DEBUG"
         }
 
     filter "configurations:Release"
@@ -97,8 +93,8 @@ project "Template"
 
         defines
         {
-            "ENABLE_ASSERTS",
-            "RELEASE"
+            "SP_ENABLE_ASSERTS",
+            "SP_RELEASE"
         }
 
     filter "configurations:Dist"
