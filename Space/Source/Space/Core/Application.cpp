@@ -2,7 +2,10 @@
 #include "Space/Core/Application.h"
 #include "Space/Core/Time.h"
 
+#include "Space/Commands/CommandHandler.h"
+
 #include "Space/Rendering/Renderer.h"
+#include "Space/Scene/Player.h"
 
 // Include Entrypoint so that C++ recognizes it
 #include "Entrypoint.h"
@@ -25,6 +28,9 @@ namespace Space
         m_GUILayer = new GUILayer();
 
         m_LayerStack.PushOverlay(m_GUILayer);
+
+        // Initialize a local Player so it can be statically accessed
+        Player player;
     }
 
     Application::~Application()
@@ -40,6 +46,8 @@ namespace Space
 
     void Application::Run()
     {
+        CommandHandler::Init();
+
         // Initialize Rendering
         m_Renderer->Init();
 
@@ -48,9 +56,9 @@ namespace Space
 
         while (m_Running)
         {
-            glm::mat4 projection = glm::ortho(0.0f, (float)m_Window->GetWidth(), 0.0f, (float)m_Window->GetHeight(), -1.0f, 1.0f);
-            glm::mat4 view = glm::mat4(1.0f);
-            m_Renderer->BeginScene(projection * view);
+            glm::mat4 perspective = Player::Get().GetCamera().GetPerspective(m_Window->GetHeight(), m_Window->GetWidth());
+            glm::mat4 ortho = glm::ortho(0.0f, (float)m_Window->GetWidth(), 0.0f, (float)m_Window->GetHeight());
+            m_Renderer->BeginScene(perspective, ortho);
 
 			for (Layer* layer : m_LayerStack)
 				layer->OnUpdate();

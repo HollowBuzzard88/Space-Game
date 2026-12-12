@@ -94,7 +94,7 @@ namespace Space
         {
             widget->EarlyUpdate(this, m_Renderer);
 
-            m_Renderer->Submit(this, widget->GetShader(), widget->GetVertexArray(), widget->GetTransform(), widget->GetColor());
+            m_Renderer->SubmitUI(this, widget->GetShader(), widget->GetVertexArray(), widget->GetTransform(), widget->GetColor());
 
             widget->LateUpdate(this, m_Renderer);
         }

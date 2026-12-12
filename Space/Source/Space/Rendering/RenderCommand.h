@@ -13,6 +13,7 @@ namespace Space
         //Material* material;
         glm::mat4 transform;
         glm::vec4 color;
+        const glm::mat4* projection = nullptr;
     };
 
     struct TextRenderCommand

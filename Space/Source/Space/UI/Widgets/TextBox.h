@@ -4,6 +4,7 @@
 #include "Space/Rendering/Rect.h"
 
 #include "Space/Core/Input.h"
+#include "Space/Commands/CommandHandler.h"
 
 namespace Space
 {
@@ -25,7 +26,16 @@ namespace Space
         {
             if (m_Text.empty()) return;
 
-            SP_TRACE("Chat: {0}", m_Text);
+            if (m_Text[0] == '/')
+            {
+                // Create a string with everything behind the first character ('/')
+                std::string command = m_Text.substr(1);
+                CommandHandler::Execute(command);
+            }
+            else
+            {
+                SP_TRACE("Chat: {0}", m_Text);
+            }
             
             m_Text.clear();
         }

@@ -28,10 +28,13 @@ namespace Space
         void OnWindowResize(uint32_t width, uint32_t height);
 
 
-        void BeginScene(const glm::mat4& viewProjectionMatrix);
+        void BeginScene(const glm::mat4& viewProjectionMatrix, const glm::mat4& orthoMatrix);
 
         void Submit(const Layer* layer, const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray,
                     const glm::mat4& transform, const glm::vec4& color);
+        void SubmitUI(const Layer* layer, const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray,
+                    const glm::mat4& transform, const glm::vec4& color);
+
         void SubmitText(const Layer* layer, const std::string& text, glm::vec2 baselinePos, const glm::vec4& color, glm::ivec4 mask = glm::ivec4(0.0f));
 
         void EndScene(LayerStack& layerStack);
@@ -40,6 +43,9 @@ namespace Space
     private:
         void SortQueue(LayerStack& layerStack);
         void Flush();
+
+        void Submit(const Layer* layer, const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray,
+                    const glm::mat4& transform, const glm::mat4& projection, const glm::vec4& color);
     private:
         GraphicsAPI* m_GraphicsAPI = nullptr;
         std::shared_ptr<TextRenderer> m_TextRenderer;
@@ -47,8 +53,10 @@ namespace Space
         std::map<const Layer*, std::vector<std::variant<TextRenderCommand, RenderCommand>>> m_DrawQueue;
 
         glm::mat4 m_ViewProjectionMatrix;
+        glm::mat4 m_OrthoMatrix;
+
         glm::vec2 m_ViewportSize;
 
-        bool begunScene = false;
+        bool m_BegunScene = false;
     };
 }

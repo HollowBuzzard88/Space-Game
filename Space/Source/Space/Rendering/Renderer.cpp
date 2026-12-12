@@ -20,39 +20,31 @@ namespace Space
             m_TextRenderer->Init("C:/Windows/Fonts/CONSOLA.ttf", 18.0f);
     }
 
-    void Renderer::BeginScene(const glm::mat4& viewProjectionMatrix)
+    void Renderer::BeginScene(const glm::mat4& viewProjectionMatrix, const glm::mat4& orthoMatrix)
     {
-        if (begunScene)
+        if (m_BegunScene)
         {
             SP_CORE_WARN("Can't begin a scene before the last one is finished.");
             return;
         }
 
         m_ViewProjectionMatrix = viewProjectionMatrix;
+        m_OrthoMatrix = orthoMatrix;
         m_DrawQueue.clear();
         
         m_GraphicsAPI->SetClearColor({0.92f, 0.25f, 0.2f, 1.0f});
         m_GraphicsAPI->Clear();
 
-        begunScene = true;
+        m_BegunScene = true;
     }
 
     void Renderer::Submit(const Layer* layer, const std::shared_ptr<Shader>& shader, const std::shared_ptr<VertexArray>& vertexArray, const glm::mat4& transform, const glm::vec4& color)
     {
-        if (!begunScene)
-        {
-            SP_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
-            return;
-        }
-
-        RenderCommand cmd;
-        cmd.shader = shader.get();
-        //cmd.material = material;
-        cmd.vertexArray = vertexArray.get();
-        cmd.transform = transform;
-        cmd.color = color;
-
-        m_DrawQueue[layer].push_back(cmd);
+        Submit(layer, shader, vertexArray, transform, m_ViewProjectionMatrix, color);
+    }
+    void Renderer::SubmitUI(const Layer *layer, const std::shared_ptr<Shader> &shader, const std::shared_ptr<VertexArray> &vertexArray, const glm::mat4 &transform, const glm::vec4 &color)
+    {
+        Submit(layer, shader, vertexArray, transform, m_OrthoMatrix, color);
     }
 
     void Renderer::SubmitText(const Layer *layer, const std::string &text, glm::vec2 baselinePos, const glm::vec4 &color, glm::ivec4 mask)
@@ -63,7 +55,7 @@ namespace Space
             return;
         }
 
-        if (!begunScene)
+        if (!m_BegunScene)
         {
             SP_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
             return;
@@ -80,7 +72,7 @@ namespace Space
 
     void Renderer::EndScene(LayerStack& layerStack)
     {
-        if (!begunScene)
+        if (!m_BegunScene)
         {
             SP_CORE_ERROR("Unable to 'EndScene()' before 'BeginScene()' has been called.");
             return;
@@ -89,7 +81,7 @@ namespace Space
         SortQueue(layerStack);
         Flush();
 
-        begunScene = false;
+        m_BegunScene = false;
     }
 
     void Renderer::SortQueue(LayerStack& layerStack)
@@ -123,7 +115,7 @@ namespace Space
                     if (render.shader != lastShader)
                     {
                         render.shader->Bind();
-                        render.shader->SetMat4("uViewProj", m_ViewProjectionMatrix);
+                        render.shader->SetMat4("uViewProj", *render.projection);
                         lastShader = render.shader;
                     }
 
@@ -153,6 +145,25 @@ namespace Space
         }
 
         m_DrawQueue.clear();
+    }
+
+    void Renderer::Submit(const Layer *layer, const std::shared_ptr<Shader> &shader, const std::shared_ptr<VertexArray> &vertexArray, const glm::mat4 &transform, const glm::mat4 &projection, const glm::vec4 &color)
+    {
+        if (!m_BegunScene)
+        {
+            SP_CORE_ERROR("Unable to submit render call before 'BeginScene()' has been called.");
+            return;
+        }
+
+        RenderCommand cmd;
+        cmd.shader = shader.get();
+        //cmd.material = material;
+        cmd.vertexArray = vertexArray.get();
+        cmd.transform = transform;
+        cmd.color = color;
+        cmd.projection = &projection;
+
+        m_DrawQueue[layer].push_back(cmd);
     }
 
     void Renderer::OnWindowResize(uint32_t width, uint32_t height)
