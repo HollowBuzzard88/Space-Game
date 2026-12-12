@@ -35,8 +35,8 @@ project "Space"
 
     files
     {
-        "%{prj.name}/Source/**.h",
-        "%{prj.name}/Source/**.cpp",
+        "%{prj.name}/Source/%{prj.name}/**.h",
+        "%{prj.name}/Source/%{prj.name}/**.cpp",
 
 		"%{IncludeDir.stb}/**.h",
 		"%{IncludeDir.stb}/**.cpp"
@@ -69,6 +69,12 @@ project "Space"
         buildoptions
         {
             "/utf-8"
+        }
+
+        files
+        {
+            "%{prj.name}/Source/Platform/Windows/**.h",
+            "%{prj.name}/Source/Platform/Windows/**.cpp"
         }
     filter "system:linux"
         defines "PLATFORM_LINUX"
