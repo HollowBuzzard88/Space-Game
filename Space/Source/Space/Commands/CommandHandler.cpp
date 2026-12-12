@@ -5,9 +5,6 @@
 
 #include "Space/Core/Application.h"
 
-#include <Windows.h>
-#include <tlhelp32.h>
-
 namespace Space
 {
     void CommandHandler::Init()
